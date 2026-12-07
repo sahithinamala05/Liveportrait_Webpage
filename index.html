@@ -69,7 +69,10 @@
 
 		.mth { font-family: 'STIX Two Text', 'Times New Roman', serif; font-style: italic; }
 		.eq { white-space: nowrap; font-family: 'STIX Two Text', 'Times New Roman', serif; font-size: 1.05em; }
-		.cite { color: #345CFF; font-size: .9em; } .dark .cite { color: #8EA3FF; }
+		.cite { color: #345CFF; font-size: .9em; } .dark .cite { color: #8EA3FF; } .cite:hover { text-decoration: underline; }
+		.ref { transition: background 1s, color 1s; }
+		.ref.flash { background: rgba(255,145,0,.22); color: #121212; transition: none; } .dark .ref.flash { color: #F7F6F2; }
+		#citeTip { position: fixed; z-index: 60; max-width: 22rem; pointer-events: none; }
 		.num { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 9999px; font: 600 11px 'IBM Plex Mono', monospace; background: rgba(52,92,255,.1); color: #345CFF; }
 		.dark .num { background: rgba(142,163,255,.15); color: #8EA3FF; }
 		/* abstract ↔ figure linking */
@@ -125,7 +128,7 @@
 						<div class="relative mt-2.5">
 							<img id="rImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="rVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video>
 							<figure id="srcInset" class="absolute bottom-2 right-2 w-1/4 overflow-hidden rounded-md ring-2 ring-white/90 shadow-lg">
-								<img id="sImg" alt="Source image" class="aspect-square w-full object-cover object-top">
+								<img id="sImg" alt="Source image" class="aspect-square w-full object-cover object-top"><video id="sVid" muted playsinline preload="auto" class="hidden aspect-square w-full object-cover object-top"></video>
 								<figcaption class="bg-black/70 py-0.5 text-center font-mono text-[9px] uppercase tracking-wider text-white">source</figcaption>
 							</figure>
 						</div>
@@ -146,10 +149,10 @@
 		<div class="lg:col-span-5">
 			<p class="lbl text-valka-grey3 dark:text-valka-grey2">Abstract</p>
 			<p class="mt-2.5 text-[13.5px] leading-relaxed text-justify hyphens-auto">
-				Implicit-keypoint portrait animation <a href="#refs" class="cite">[1]</a> achieves real-time, identity-preserving reenactment, yet its keypoints are confined to the face: the head moves while the shoulders remain fixed to the source, the dominant artefact in upper-body framing.
+				Implicit-keypoint portrait animation <a href="#ref1" class="cite" data-ref="1">[1]</a> achieves real-time, identity-preserving reenactment, yet its keypoints are confined to the face: the head moves while the shoulders remain fixed to the source, the dominant artefact in upper-body framing.
 				We extend the implicit-keypoint formulation to the upper body. A twin-branch <span class="hl" data-k="M">motion extractor</span> predicts two shoulder keypoints alongside the 21 facial ones; <span class="hl" data-k="T">shoulders are decoupled from head rotation and scale</span> and driven only by translation and a dedicated offset.
-				Lacking 3D shoulder ground truth, we supervise their image-plane projections with <span class="hl" data-k="P">DWPose pseudo-labels</span> <a href="#refs" class="cite">[2]</a> under a soft-tolerant loss robust to label noise.
-				The <span class="hl" data-k="F">appearance encoder</span>, <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#refs" class="cite">[3]</a> are retrained end-to-end with reconstruction, perceptual, adversarial and feature-matching <span class="hl" data-k="L">objectives</span>.
+				Lacking 3D shoulder ground truth, we supervise their image-plane projections with <span class="hl" data-k="P">DWPose pseudo-labels</span> <a href="#ref2" class="cite" data-ref="2">[2]</a> under a soft-tolerant loss robust to label noise.
+				The <span class="hl" data-k="F">appearance encoder</span>, <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#ref3" class="cite" data-ref="3">[3]</a> are retrained end-to-end with reconstruction, perceptual, adversarial and feature-matching <span class="hl" data-k="L">objectives</span>.
 				At inference, driving motion is defined relative to a neutral reference frame rather than the driver's first frame, preventing expression cancellation when the performance does not start neutral.
 			</p>
 
@@ -333,7 +336,7 @@
 			<figcaption id="figCap" class="mt-3 text-[12.5px] leading-relaxed text-valka-grey3 dark:text-valka-grey2">
 				<b class="text-valka-black dark:text-valka-white">Figure 2. Method overview.</b>
 				Training is self-supervised reenactment: <i class="mth">I</i><sub class="mth">s</sub> and <i class="mth">I</i><sub class="mth">d</sub> are two frames of the same clip and the prediction <i class="mth">I</i><sub class="mth">p</sub> is compared with <i class="mth">I</i><sub class="mth">d</sub>.
-				The LivePortrait backbone <a href="#refs" class="cite">[1]</a> is retained; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.
+				The LivePortrait backbone <a href="#ref1" class="cite" data-ref="1">[1]</a> is retained; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.
 			</figcaption>
 			<dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-valka-grey1 pt-4 text-[12px] leading-snug dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Data</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">TalkVid and in-house studio captures; rejects hand/object occlusion, |yaw| &gt; 16°, out-of-crop shoulders, subtitles and microphones.</dd></div>
@@ -341,19 +344,20 @@
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Crops</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion crop 1.2× and render crop 1.4× of the face box at 512²; keypoints are reprojected between the two frames.</dd></div>
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Inference</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion relative to a neutral reference <i class="mth">d</i><sub>0</sub>; warping and decoder compiled with TensorRT for real-time rendering.</dd></div>
 			</dl>
-			<p id="refs" class="mt-4 text-[11px] leading-relaxed text-valka-grey3/80 dark:text-valka-grey2/70">
-				[1] Guo et al., LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control, 2024.
-				[2] Yang et al., Effective Whole-body Pose Estimation with Two-stages Distillation (DWPose), ICCVW 2023.
-				[3] Park et al., Semantic Image Synthesis with Spatially-Adaptive Normalization, CVPR 2019.
-			</p>
+			<ol id="refs" class="mt-4 space-y-0.5 text-[11px] leading-relaxed text-valka-grey3/80 dark:text-valka-grey2/70">
+				<li id="ref1" class="ref rounded px-1 -mx-1 scroll-mt-24">[1] Guo et al., <i>LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control</i>, arXiv 2024.</li>
+				<li id="ref2" class="ref rounded px-1 -mx-1 scroll-mt-24">[2] Yang et al., <i>Effective Whole-body Pose Estimation with Two-stages Distillation</i> (DWPose), ICCVW 2023.</li>
+				<li id="ref3" class="ref rounded px-1 -mx-1 scroll-mt-24">[3] Park et al., <i>Semantic Image Synthesis with Spatially-Adaptive Normalization</i> (SPADE), CVPR 2019.</li>
+			</ol>
 		</figure>
 	</div>
 </section>
 
+<div id="citeTip" class="hidden rounded-lg bg-valka-black px-3 py-2 text-[11.5px] leading-snug text-valka-white shadow-xl dark:bg-valka-white dark:text-valka-black"></div>
 <script>
 (function () {
 	const $ = id => document.getElementById(id);
-	const avatars = [['granny', 'Granny'], ['blonde', 'Bella'], ['poppy', 'Poppy'], ['carlos', 'Jesus']];
+	const avatars = [['granny', 'Granny plain'], ['granny2', 'Granny'], ['jesus', 'Jesus'], ['franz', 'Franz'], ['italy', 'Amaya'], ['poppy', 'Poppy'], ['antonio', 'Antonio'], ['jeannie', 'Jeannie']];
 	const views = [['reenact', 'Reenactment'], ['reel', 'Emotion reel']];
 	const notes = {
 		reenact: 'Cross-identity reenactment. One driving performance animates several generated identities, each from a single source image; expression, gaze and head pose transfer while identity is preserved.',
@@ -373,9 +377,9 @@
 	const swap = (img, src) => { img.src = src; img.classList.remove('fade'); void img.offsetWidth; img.classList.add('fade'); };
 
 	// avatars with a rendered clip play video (driver + output in sync); others show stills
-	const videos = { granny: true };
-	const lV = $('lVid'), rV = $('rVid');
-	function playPair() { lV.currentTime = rV.currentTime = 0; lV.play().catch(() => {}); rV.play().catch(() => {}); }
+	const videos = { granny: true, granny2: true, jesus: true, franz: true, italy: true, poppy: true, antonio: true, jeannie: true };
+	const lV = $('lVid'), rV = $('rVid'), sV = $('sVid');
+	function playPair() { [lV, rV, sV].forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); }
 	rV.addEventListener('ended', () => { if (cycling) next(); else playPair(); });
 
 	function setAvatar(i, user) {
@@ -384,12 +388,14 @@
 		press($('avatars'), k);
 		$('lImg').classList.toggle('hidden', vid); $('rImg').classList.toggle('hidden', vid);
 		lV.classList.toggle('hidden', !vid); rV.classList.toggle('hidden', !vid);
+		$('sImg').classList.toggle('hidden', vid); sV.classList.toggle('hidden', !vid);
 		swap($('sImg'), `res/${k}_src.jpg`);
 		if (vid) {
 			lV.poster = `res/${k}_drv.jpg`; rV.poster = `res/${k}_out.jpg`;
-			lV.src = `res/${k}_drv.mp4`; rV.src = `res/${k}_out.mp4`; playPair();
+			sV.poster = `res/${k}_src.jpg`;
+			lV.src = `res/${k}_drv.mp4`; rV.src = `res/${k}_out.mp4`; sV.src = `res/${k}_src.mp4`; playPair();
 		} else {
-			lV.pause(); rV.pause();
+			lV.pause(); rV.pause(); sV.pause();
 			swap($('lImg'), `res/${k}_drv.jpg`); swap($('rImg'), `res/${k}_out.jpg`);
 		}
 		clearTimeout(timer);
@@ -400,7 +406,7 @@
 		const two = view !== 'reel';
 		$('stage2').classList.toggle('hidden', !two); $('stage1').classList.toggle('hidden', two);
 		$('avatars').style.visibility = $('avLbl').style.visibility = view === 'reenact' ? 'visible' : 'hidden';
-		if (two) setAvatar(av); else { lV.pause(); rV.pause(); }
+		if (two) setAvatar(av); else { lV.pause(); rV.pause(); sV.pause(); }
 		$('note').innerHTML = '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> ' + notes[view];
 		const reel = $('reel'); view === 'reel' ? reel.play().catch(() => {}) : reel.pause();
 		view === 'reenact' ? start() : stop();
@@ -425,6 +431,23 @@
 	document.querySelectorAll('.mod, .hl').forEach(e => {
 		e.addEventListener('mouseenter', () => link(e.dataset.k, true));
 		e.addEventListener('mouseleave', () => link(e.dataset.k, false));
+	});
+	// citations: hover shows the full reference, click jumps to it and highlights it
+	const tip = $('citeTip');
+	document.querySelectorAll('.cite').forEach(a => {
+		const ref = $('ref' + a.dataset.ref);
+		a.addEventListener('mouseenter', () => {
+			tip.innerHTML = ref.innerHTML; tip.classList.remove('hidden');
+			const r = a.getBoundingClientRect();
+			tip.style.left = Math.min(r.left, innerWidth - tip.offsetWidth - 12) + 'px';
+			tip.style.top = (r.bottom + 6) + 'px';
+		});
+		a.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+		a.addEventListener('click', e => {
+			e.preventDefault(); tip.classList.add('hidden');
+			ref.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			ref.classList.add('flash'); setTimeout(() => ref.classList.remove('flash'), 1600);
+		});
 	});
 })();
 </script>
