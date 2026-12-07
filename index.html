@@ -150,7 +150,7 @@
 				We extend the implicit-keypoint formulation to the upper body. A twin-branch <span class="hl" data-k="M">motion extractor</span> predicts two shoulder keypoints alongside the 21 facial ones; <span class="hl" data-k="T">shoulders are decoupled from head rotation and scale</span> and driven only by translation and a dedicated offset.
 				Lacking 3D shoulder ground truth, we supervise their image-plane projections with <span class="hl" data-k="P">DWPose pseudo-labels</span> <a href="#refs" class="cite">[2]</a> under a soft-tolerant loss robust to label noise.
 				The <span class="hl" data-k="F">appearance encoder</span>, <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#refs" class="cite">[3]</a> are retrained end-to-end with reconstruction, perceptual, adversarial and feature-matching <span class="hl" data-k="L">objectives</span>.
-				For stylised, out-of-distribution identities we adapt a frozen decoder through <span class="hl" data-k="G">zero-initialised residual convolutions</span> <a href="#refs" class="cite">[4]</a>, and define driving motion relative to a neutral reference to prevent expression cancellation.
+				At inference, driving motion is defined relative to a neutral reference frame rather than the driver's first frame, preventing expression cancellation when the performance does not start neutral.
 			</p>
 
 			<p class="lbl mt-5 text-valka-grey3 dark:text-valka-grey2">Contributions</p>
@@ -159,8 +159,8 @@
 					<span class="eq"><i class="mth">x</i><sup class="mth">sh</sup> = <i class="mth">x</i><sub class="mth">c</sub><sup class="mth">sh</sup> + <i class="mth">δ</i><sup class="mth">sh</sup> + <i class="mth">t</i></span> versus <span class="eq"><i class="mth">x</i> = <i class="mth">s</i>(<i class="mth">x</i><sub class="mth">c</sub><i class="mth">R</i> + <i class="mth">δ</i>) + <i class="mth">t</i></span> for the face.</div></li>
 				<li class="flex gap-3"><span class="num">2</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Weak 2D supervision of 3D keypoints.</b>
 					<span class="eq"><i class="mth">ℓ</i><sub class="mth">sh</sub> = softplus((‖<i class="mth">Π</i>(<i class="mth">x̂</i><sup class="mth">sh</sup>) − <i class="mth">p</i>‖ − <i class="mth">τ</i>) / <i class="mth">σ</i>)</span>, with tolerance <i class="mth">τ</i> = 0.07<i class="mth">W</i>.</div></li>
-				<li class="flex gap-3"><span class="num">3</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Forgetting-free stylisation.</b> Frozen decoder with residual adapters
-					<span class="eq"><i class="mth">y</i>′ = <i class="mth">y</i> + <i class="mth">Z</i>(<i class="mth">y</i>)</span>, <i class="mth">Z</i> ≡ 0 at initialisation, so training starts from the pretrained solution.</div></li>
+				<li class="flex gap-3"><span class="num">3</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Neutral-reference driving.</b>
+					<span class="eq"><i class="mth">δ</i><sub class="mth">d</sub> = <i class="mth">δ</i><sub class="mth">s</sub> + (<i class="mth">δ</i><sub class="mth">D<sub>i</sub></sub> − <i class="mth">δ</i><sub class="mth">d<sub>0</sub></sub>)</span>, with <i class="mth">d</i><sub>0</sub> a neutral frame, so expressions already present at the start of the performance are not cancelled.</div></li>
 			</ol>
 		</div>
 	</div>
@@ -282,9 +282,7 @@
 					<text x="915" y="210" text-anchor="middle" class="bt" style="font-size:14px">Decoder</text>
 					<text x="915" y="234" text-anchor="middle" class="m" font-size="19">G</text>
 					<use href="#fl" x="950" y="150" width="11.2" height="14"/>
-					<rect x="862" y="276" width="106" height="36" rx="8" class="pill new"/>
-					<text x="915" y="291" text-anchor="middle" style="font-size:11px">SPADE +</text>
-					<text x="915" y="305" text-anchor="middle" style="font-size:11px">ZeroConv adapters</text>
+					<text x="915" y="284" text-anchor="middle" class="bs">SPADE generator</text>
 				</g>
 
 				<!-- ===== outputs ===== -->
@@ -339,7 +337,7 @@
 			</figcaption>
 			<dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-valka-grey1 pt-4 text-[12px] leading-snug dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Data</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">TalkVid and in-house studio captures; rejects hand/object occlusion, |yaw| &gt; 16°, out-of-crop shoulders, subtitles and microphones.</dd></div>
-				<div><dt class="lbl text-valka-black dark:text-valka-white">Training</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Three stages: shoulder branch → end-to-end <i class="mth">F, W, G</i> → zero-conv adaptation. <i class="mth">λ</i><sub>rec</sub>=10, <i class="mth">λ</i><sub>perc</sub>=5, <i class="mth">λ</i><sub>FM</sub>=5, <i class="mth">λ</i><sub>sh</sub>=2, <i class="mth">λ</i><sub>GAN</sub>=0.1.</dd></div>
+				<div><dt class="lbl text-valka-black dark:text-valka-white">Training</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Shoulder branch of <i class="mth">M</i> first, then end-to-end <i class="mth">F, W, G</i> with the face branch frozen; then fully fine-tuned from this base checkpoint on generated identities, with h-flip and gaze augmentation. <i class="mth">λ</i><sub>rec</sub>=10, <i class="mth">λ</i><sub>perc</sub>=5, <i class="mth">λ</i><sub>FM</sub>=5, <i class="mth">λ</i><sub>sh</sub>=2, <i class="mth">λ</i><sub>GAN</sub>=0.1.</dd></div>
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Crops</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion crop 1.2× and render crop 1.4× of the face box at 512²; keypoints are reprojected between the two frames.</dd></div>
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Inference</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion relative to a neutral reference <i class="mth">d</i><sub>0</sub>; warping and decoder compiled with TensorRT for real-time rendering.</dd></div>
 			</dl>
@@ -347,7 +345,6 @@
 				[1] Guo et al., LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control, 2024.
 				[2] Yang et al., Effective Whole-body Pose Estimation with Two-stages Distillation (DWPose), ICCVW 2023.
 				[3] Park et al., Semantic Image Synthesis with Spatially-Adaptive Normalization, CVPR 2019.
-				[4] Zhang et al., Adding Conditional Control to Text-to-Image Diffusion Models, ICCV 2023.
 			</p>
 		</figure>
 	</div>
