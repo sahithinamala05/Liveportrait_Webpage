@@ -37,7 +37,7 @@
 		h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
 
 		/* chips (selectors) */
-		.chip { border: 1px solid #DFDDD7; border-radius: 9999px; padding: .3rem .85rem; font-weight: 500; transition: all .15s; }
+		.chip { border: 1px solid #DFDDD7; border-radius: 9999px; padding: .22rem .7rem; font-weight: 500; transition: all .15s; }
 		.chip:hover { border-color: #345CFF; }
 		.chip[aria-pressed="true"] { background: #121212; border-color: #121212; color: #F7F6F2; }
 		.dark .chip { border-color: rgba(247,246,242,.18); }
@@ -88,43 +88,50 @@
 
 <body class="bg-valka-white text-valka-black/80 antialiased dark:bg-valka-black dark:text-valka-grey1">
 
+<section class="mx-auto max-w-6xl px-5 py-9">
 <!-- =====================================================================
-     Research direction detail page: Facial Expression Control
-     ~ one screen:  header · [interactive teaser | abstract] · method figure
+     Directions card: Facial Expression Control
+     Same footprint as the "Emotion-enabled Text-to-Speech" card:
+     header + stats · [teaser | abstract] · one figure (Training / Inference tabs)
+     · ⓘ button expands contributions, implementation, team, references.
      All media in res/ (relative paths, same convention as the main page).
      ===================================================================== -->
-<section id="facial-expression-control" class="mx-auto max-w-6xl px-5 py-6 lg:py-8">
+<article id="facial-expression-control" class="scroll-mt-24 rounded-2xl bg-white p-6 ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 lg:p-8">
 
-	<!-- ---------- header (paper-style) ---------- -->
-	<div class="flex flex-wrap items-end justify-between gap-3">
-		<div class="max-w-3xl">
-			<p class="lbl text-valka-blue dark:text-valka-blue-light">Research direction · Facial Expression Control</p>
-			<h1 class="mt-1.5 font-display text-2xl font-bold leading-tight tracking-tight text-valka-black dark:text-valka-white sm:text-[28px]">Beyond the Face: Shoulder-Aware Implicit Keypoints for Real-Time Portrait Animation</h1>
-			<p class="mt-1.5 text-sm text-valka-grey3 dark:text-valka-grey2">Ondrej Texler · Sahithi Namala · Martin Studna · Shubh Maheshwari · Alex Liu <span class="mx-1.5 text-valka-grey2">|</span> ValkaAI Research</p>
+	<!-- ---------- header + stats ---------- -->
+	<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:flex-nowrap">
+		<div class="min-w-0">
+			<p class="lbl text-valka-blue dark:text-valka-blue-light" style="font-size:12px;letter-spacing:.2em">Neural portrait animation</p>
+			<h3 class="mt-1.5 font-display text-2xl font-semibold tracking-tight text-valka-black dark:text-valka-white sm:text-[28px]">Facial Expression Control</h3>
+			<p class="mt-1.5 text-[15px] text-valka-grey3 dark:text-valka-grey1/80">Animates face <i>and</i> shoulders from a single image, in real time.</p>
 		</div>
+		<dl class="grid shrink-0 grid-cols-2 gap-x-8 text-[11.5px] leading-snug text-valka-grey3 dark:text-valka-grey2">
+			<div><dt class="font-display text-[26px] font-bold leading-none text-valka-black dark:text-valka-white">21<span class="text-valka-grey2">+</span>2</dt><dd class="mt-1.5">implicit keypoints,<br>face + shoulders</dd></div>
+			<div><dt class="font-display text-[26px] font-bold leading-none text-valka-black dark:text-valka-white">25<span class="text-base"> fps</span></dt><dd class="mt-1.5">streamed output,<br>TensorRT renderer</dd></div>
+		</dl>
 	</div>
 
-	<div class="mt-5 grid gap-6 lg:grid-cols-12">
+	<div class="mt-6 grid gap-6 lg:grid-cols-12">
 
-		<!-- ================= 1/3 · interactive teaser ================= -->
-		<div class="lg:col-span-7">
-			<div class="rounded-2xl bg-white p-4 ring-1 ring-valka-grey1 dark:bg-white/[0.03] dark:ring-white/10 sm:p-5">
-
-				<div class="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 gap-y-2.5 text-[13px]">
-					<span class="lbl text-valka-grey3 dark:text-valka-grey2">View</span>
-					<div id="views" class="flex flex-wrap gap-1.5"></div>
-					<span id="avLbl" class="lbl text-valka-grey3 dark:text-valka-grey2">Avatar</span>
-					<div id="avatars" class="flex flex-wrap gap-1.5"></div>
+		<!-- ================= interactive teaser ================= -->
+		<div class="lg:col-span-6">
+			<div class="rounded-xl p-4 ring-1 ring-valka-grey1 dark:ring-white/10 sm:p-5">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white" style="font-size:12px"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch</p>
+					<div id="views" class="flex flex-wrap gap-1.5 text-[12px]"></div>
+				</div>
+				<div class="mt-3 flex flex-wrap items-center gap-1.5 text-[12.5px]">
+					<span id="avLbl" class="lbl mr-1 text-valka-orange">Avatar</span>
+					<div id="avatars" class="contents"></div>
 				</div>
 
-				<!-- two-panel stage: reference vs generated -->
-				<div id="stage2" class="mt-4 grid grid-cols-2 gap-3">
+				<div id="stage2" class="mt-3 grid grid-cols-2 gap-3">
 					<div class="rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
-						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-orange"></span><span id="lTitle">Driving performance · actor</span></p>
+						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-orange"></span><span id="lTitle">Driver</span></p>
 						<div class="mt-2.5"><img id="lImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="lVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video></div>
 					</div>
 					<div class="rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
-						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-blue dark:bg-valka-blue-light"></span><span id="rTitle">Generated · Valka renderer</span></p>
+						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-blue dark:bg-valka-blue-light"></span><span id="rTitle">Generated</span></p>
 						<div class="relative mt-2.5">
 							<img id="rImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="rVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video>
 							<figure id="srcInset" class="absolute bottom-2 right-2 w-1/4 overflow-hidden rounded-md ring-2 ring-white/90 shadow-lg">
@@ -136,47 +143,41 @@
 				</div>
 
 				<!-- single wide stage: emotion reel -->
-				<div id="stage1" class="mt-4 hidden rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
+				<div id="stage1" class="mt-3 hidden rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
 					<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-blue dark:bg-valka-blue-light"></span>Generated · emotion-conditioned avatars</p>
 					<video id="reel" src="res/facial_expression.mp4" muted loop playsinline preload="metadata" class="mt-2.5 aspect-video w-full rounded-lg object-cover"></video>
 				</div>
 
-				<p id="note" class="mt-3 text-[12.5px] leading-relaxed text-valka-grey3 dark:text-valka-grey2"></p>
+				<p id="note" class="hidden mt-2.5 text-[12px] leading-relaxed text-valka-grey3 dark:text-valka-grey2"></p>
 			</div>
 		</div>
 
-		<!-- ================= 1/3 · abstract + contributions ================= -->
-		<div class="lg:col-span-5">
-			<p class="lbl text-valka-grey3 dark:text-valka-grey2">Abstract</p>
-			<p class="mt-2.5 text-[13.5px] leading-relaxed text-justify hyphens-auto">
-				Implicit-keypoint portrait animation <a href="#ref1" class="cite" data-ref="1">[1]</a> achieves real-time, identity-preserving reenactment, yet its keypoints are confined to the face: the head moves while the shoulders remain fixed to the source, the dominant artefact in upper-body framing.
-				We extend the implicit-keypoint formulation to the upper body. A twin-branch <span class="hl" data-k="M">motion extractor</span> predicts two shoulder keypoints alongside the 21 facial ones; <span class="hl" data-k="T">shoulders are decoupled from head rotation and scale</span> and driven only by translation and a dedicated offset.
-				Lacking 3D shoulder ground truth, we supervise their image-plane projections with <span class="hl" data-k="P">DWPose pseudo-labels</span> <a href="#ref2" class="cite" data-ref="2">[2]</a> under a soft-tolerant loss robust to label noise.
-				The <span class="hl" data-k="F">appearance encoder</span>, <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#ref3" class="cite" data-ref="3">[3]</a> are retrained end-to-end with reconstruction, perceptual, adversarial and feature-matching <span class="hl" data-k="L">objectives</span>.
-				At inference, driving motion is defined relative to a neutral reference frame rather than the driver's first frame, preventing expression cancellation when the performance does not start neutral.
+		<!-- ================= abstract ================= -->
+		<div class="lg:col-span-6">
+			<p class="lbl text-valka-black dark:text-valka-white" style="font-size:12px;letter-spacing:.2em">Abstract</p>
+			<p class="mt-2.5 text-[14.5px] leading-[1.65] text-valka-black/80 dark:text-valka-grey1">
+				Implicit-keypoint portrait animation <a href="#ref1" class="cite" data-ref="1">[1]</a> reenacts a single image in real time, but its keypoints cover only the face: the head moves while the shoulders stay frozen to the source.
+				We add two shoulder keypoints, predicted by a new <span class="hl" data-k="M">motion-extractor branch</span> and <span class="hl" data-k="T">decoupled from head rotation and scale</span>. Without 3D ground truth, they are supervised by <span class="hl" data-k="P">DWPose 2D detections</span> <a href="#ref2" class="cite" data-ref="2">[2]</a> under a soft-tolerant loss, and the <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#ref3" class="cite" data-ref="3">[3]</a> are retrained end-to-end.
+				Because a strict real-time, low-compute budget rules out DiT-based generation at run time, diffusion moves offline: a <span class="hl" data-k="V">WAN-based factory</span> <a href="#ref4" class="cite" data-ref="4">[4]</a> procedurally generates emotion-transition driving sequences, which are <span class="hl" data-k="A">automatically filtered and annotated</span>; at run time, live events select <span class="hl" data-k="Q">templates that are traversed and blended</span> at their transition frames and retargeted to each avatar's neutral reference.
 			</p>
 
-			<p class="lbl mt-5 text-valka-grey3 dark:text-valka-grey2">Contributions</p>
-			<ol class="mt-2 space-y-2.5 text-[13px] leading-snug">
-				<li class="flex gap-3"><span class="num">1</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Upper-body implicit keypoints.</b> <i class="mth">K</i> = 21 + 2, with a pose-decoupled shoulder transform
-					<span class="eq"><i class="mth">x</i><sup class="mth">sh</sup> = <i class="mth">x</i><sub class="mth">c</sub><sup class="mth">sh</sup> + <i class="mth">δ</i><sup class="mth">sh</sup> + <i class="mth">t</i></span> versus <span class="eq"><i class="mth">x</i> = <i class="mth">s</i>(<i class="mth">x</i><sub class="mth">c</sub><i class="mth">R</i> + <i class="mth">δ</i>) + <i class="mth">t</i></span> for the face.</div></li>
-				<li class="flex gap-3"><span class="num">2</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Weak 2D supervision of 3D keypoints.</b>
-					<span class="eq"><i class="mth">ℓ</i><sub class="mth">sh</sub> = softplus((‖<i class="mth">Π</i>(<i class="mth">x̂</i><sup class="mth">sh</sup>) − <i class="mth">p</i>‖ − <i class="mth">τ</i>) / <i class="mth">σ</i>)</span>, with tolerance <i class="mth">τ</i> = 0.07<i class="mth">W</i>.</div></li>
-				<li class="flex gap-3"><span class="num">3</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Neutral-reference driving.</b>
-					<span class="eq"><i class="mth">δ</i><sub class="mth">d</sub> = <i class="mth">δ</i><sub class="mth">s</sub> + (<i class="mth">δ</i><sub class="mth">D<sub>i</sub></sub> − <i class="mth">δ</i><sub class="mth">d<sub>0</sub></sub>)</span>, with <i class="mth">d</i><sub>0</sub> a neutral frame, so expressions already present at the start of the performance are not cancelled.</div></li>
-			</ol>
+			<!-- design rationale: why pre-generated motion -->
+			<div class="mt-5 rounded-xl border-l-2 border-valka-orange bg-valka-orange/[0.07] px-4 py-3 dark:bg-valka-orange/10">
+				<p class="lbl text-[#B36600] dark:text-valka-orange" style="font-size:11.5px">Why pre-generated motion?</p>
+				<p class="mt-1.5 text-[13.5px] leading-relaxed text-valka-black/80 dark:text-valka-grey1">
+					A DiT-based setup, as in our LiveDealer system, could generate expressive motion directly, with no pre-generated templates.
+					This project, however, had a strict requirement for real-time rendering on low-compute hardware, which no modern DiT method can meet.
+					We therefore run diffusion once, offline, to author the motion, and play it back live with a lightweight keypoint renderer.
+				</p>
+			</div>
 		</div>
 	</div>
 
-	<!-- ================= 1/3 · method figure ================= -->
-	<div class="mt-7">
-		<div class="flex flex-wrap items-baseline justify-between gap-2">
-			<h2 class="font-display text-xl font-bold text-valka-black dark:text-valka-white">Method</h2>
-			<p class="hidden text-xs text-valka-grey3 dark:text-valka-grey2 lg:block">Hover a block to find it in the abstract.</p>
-		</div>
-		<figure class="mt-3 rounded-2xl bg-white p-3 ring-1 ring-valka-grey1 dark:bg-white/[0.03] dark:ring-white/10 sm:p-5">
+	<!-- ================= figure: training / inference ================= -->
+	<figure class="mt-6">
+		<div class="relative rounded-xl p-3 ring-1 ring-valka-grey1 dark:ring-white/10 sm:p-4">
 			<div class="overflow-x-auto">
-			<svg id="fig" class="fig w-full min-w-[940px]" viewBox="0 0 1320 450" role="img" aria-labelledby="figCap">
+			<svg id="figTrain" class="fig w-full min-w-[900px]" viewBox="0 0 1320 450" role="img" aria-labelledby="figCapTxt">
 				<defs>
 					<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
 					<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--orange)"/></marker>
@@ -332,25 +333,175 @@
 					<rect x="0" y="26" width="26" height="14" rx="7" class="pill new"/><text x="34" y="37" class="ml tg" style="font-size:11px">added for shoulders</text>
 				</g>
 			</svg>
+			<svg id="figInfer" class="fig hidden w-full min-w-[900px]" viewBox="0 0 1320 390" role="img" aria-labelledby="figCapTxt">
+				<defs>
+					<marker id="mb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+					<marker id="mo3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--orange)"/></marker>
+					<marker id="mg3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker>
+					<clipPath id="cSeed3"><rect x="40" y="62" width="44" height="44" rx="6"/></clipPath>
+					<clipPath id="cOut3"><rect x="1090" y="238" width="96" height="96" rx="8"/></clipPath>
+					<clipPath id="cSrc3"><rect x="1206" y="238" width="96" height="96" rx="8"/></clipPath>
+				</defs>
+
+				<!-- ===== offline: template factory + annotation cascade ===== -->
+				<rect x="10" y="10" width="1300" height="172" rx="18" class="box tr" style="fill:none"/>
+				<text x="28" y="34" class="ml tg" style="font-size:11px">OFFLINE · AUTOMATIC TEMPLATE FACTORY  (no studio capture, no manual labels)</text>
+
+				<rect x="28" y="50" width="150" height="96" rx="10" class="box"/>
+				<image href="res/jeannie_src.jpg" x="40" y="62" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSeed3)"/>
+				<text x="92" y="78" class="bt" style="font-size:12.5px">Neutral seed</text>
+				<text x="92" y="96" class="bs" style="font-size:11px">one image</text>
+				<text x="40" y="124" class="bs" style="font-size:10.5px">frontal-pose &amp; shoulder</text>
+				<text x="40" y="138" class="bs" style="font-size:10.5px">gate before generation</text>
+				<path d="M178 98 H196" class="a ao" marker-end="url(#mo3)"/>
+
+				<rect x="200" y="50" width="170" height="96" rx="10" class="box"/>
+				<text x="285" y="76" text-anchor="middle" class="bt" style="font-size:13.5px">Paired prompts</text>
+				<text x="285" y="96" text-anchor="middle" class="bs" style="font-size:11px">LLM-authored</text>
+				<text x="285" y="114" text-anchor="middle" class="bs" style="font-size:11px">source → target emotion,</text>
+				<text x="285" y="130" text-anchor="middle" class="bs" style="font-size:11px">muscle-level descriptors</text>
+				<path d="M370 98 H388" class="a ao" marker-end="url(#mo3)"/>
+
+				<g class="mod" data-k="V">
+					<rect x="392" y="50" width="164" height="96" rx="10" class="pill new"/>
+					<text x="474" y="76" text-anchor="middle" class="bt" style="font-size:13.5px">WAN 2.2 I2V</text>
+					<text x="474" y="96" text-anchor="middle" class="bs" style="font-size:11px">video DiT [4]</text>
+					<text x="474" y="114" text-anchor="middle" class="bs" style="font-size:11px">emotion-transition</text>
+					<text x="474" y="130" text-anchor="middle" class="bs" style="font-size:11px">clips, at scale</text>
+				</g>
+				<path d="M556 98 H574" class="a ao" marker-end="url(#mo3)"/>
+
+				<rect x="578" y="50" width="150" height="96" rx="10" class="box"/>
+				<text x="653" y="76" text-anchor="middle" class="bt" style="font-size:13.5px">VLM judge</text>
+				<text x="653" y="96" text-anchor="middle" class="bs" style="font-size:11px">rejects jitter,</text>
+				<text x="653" y="114" text-anchor="middle" class="bs" style="font-size:11px">morphing, identity drift,</text>
+				<text x="653" y="130" text-anchor="middle" class="bs" style="font-size:11px">prompt mismatch</text>
+				<path d="M653 146 V164 H285 V150" class="a ag" marker-end="url(#mg3)"/>
+				<text x="469" y="160" text-anchor="middle" class="bs" style="font-size:10px">rejections refine the prompt library</text>
+				<path d="M728 98 H746" class="a ao" marker-end="url(#mo3)"/>
+
+				<g class="mod" data-k="A">
+					<rect x="750" y="50" width="236" height="96" rx="10" class="pill new"/>
+					<text x="868" y="72" text-anchor="middle" class="bt" style="font-size:13.5px">Annotation cascade</text>
+					<text x="764" y="92" class="bs" style="font-size:10.5px">① zero-motion  ② keypoint bounds</text>
+					<text x="764" y="108" class="bs" style="font-size:10.5px">③ discriminator realism score</text>
+					<text x="764" y="124" class="bs" style="font-size:10.5px">④ transition detection:</text>
+					<text x="764" y="138" class="bs" style="font-size:10.5px">    onset · peak · offset frames</text>
+				</g>
+				<path d="M986 98 H1004" class="a ao" marker-end="url(#mo3)"/>
+
+				<g class="mod" data-k="Q">
+					<rect x="1008" y="50" width="286" height="96" rx="10" class="box hi"/>
+					<text x="1024" y="72" class="bt" style="font-size:13.5px">Template store</text>
+					<text x="1024" y="90" class="bs" style="font-size:10.5px">keypoint sequences,</text>
+					<text x="1024" y="104" class="bs" style="font-size:10.5px">indexed by emotion,</text>
+					<text x="1024" y="118" class="bs" style="font-size:10.5px">avatar-agnostic</text>
+					<g style="stroke:none">
+						<rect x="1160" y="62" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1190" y="62" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1220" y="62" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1250" y="62" width="26" height="16" rx="3" style="fill:#8EA3FF"/>
+						<rect x="1160" y="82" width="26" height="16" rx="3" style="fill:#FF9100"/><rect x="1190" y="82" width="26" height="16" rx="3" style="fill:#FF9100"/><rect x="1220" y="82" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1250" y="82" width="26" height="16" rx="3" style="fill:#8EA3FF"/>
+						<rect x="1160" y="102" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1190" y="102" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1220" y="102" width="26" height="16" rx="3" style="fill:#8EA3FF"/><rect x="1250" y="102" width="26" height="16" rx="3" style="fill:#8EA3FF"/>
+					</g>
+					<text x="1218" y="136" text-anchor="middle" class="bs" style="font-size:10px">emotion buckets × templates</text>
+				</g>
+
+				<!-- store -> selector -->
+				<path d="M1150 146 V192 H313 V236" class="a ab" marker-end="url(#mb3)"/>
+
+				<!-- ===== online: real time, per frame ===== -->
+				<rect x="10" y="204" width="1300" height="176" rx="18" class="outer"/>
+				<text x="28" y="228" class="ml tb" style="font-size:11px">ONLINE · REAL TIME, PER FRAME</text>
+
+				<rect x="28" y="240" width="150" height="96" rx="10" class="box"/>
+				<text x="103" y="268" text-anchor="middle" class="bt" style="font-size:13.5px">Live events</text>
+				<text x="103" y="288" text-anchor="middle" class="bs" style="font-size:11px">event detector</text>
+				<text x="103" y="306" text-anchor="middle" class="bs" style="font-size:11px">→ target emotion,</text>
+				<text x="103" y="322" text-anchor="middle" class="bs" style="font-size:11px">gaze target</text>
+				<path d="M178 288 H196" class="a ab" marker-end="url(#mb3)"/>
+
+				<g class="mod" data-k="Q">
+					<rect x="200" y="240" width="226" height="96" rx="10" class="pill new"/>
+					<text x="313" y="262" text-anchor="middle" class="bt" style="font-size:13.5px">Traverse + blend</text>
+					<text x="313" y="279" text-anchor="middle" class="bs" style="font-size:10.5px">next template per event, joined</text>
+					<text x="313" y="293" text-anchor="middle" class="bs" style="font-size:10.5px">at annotated transition frames</text>
+					<path d="M216 324 C232 304 248 304 262 314" style="fill:none;stroke:var(--mute);stroke-width:1.6"/>
+					<path d="M262 314 C276 324 292 326 308 318" style="fill:none;stroke:var(--orange);stroke-width:2.2;stroke-dasharray:4 3"/>
+					<path d="M308 318 C330 306 370 300 410 310" style="fill:none;stroke:var(--mute);stroke-width:1.6"/>
+					<text x="285" y="333" text-anchor="middle" class="bs to" style="font-size:9.5px">blend</text>
+				</g>
+				<path d="M426 288 H444" class="a ab" marker-end="url(#mb3)"/>
+
+				<rect x="448" y="240" width="170" height="96" rx="10" class="box"/>
+				<text x="533" y="268" text-anchor="middle" class="bt" style="font-size:13.5px">Gaze + head</text>
+				<text x="533" y="288" text-anchor="middle" class="bs" style="font-size:11px">geometric, no network;</text>
+				<text x="533" y="306" text-anchor="middle" class="bs" style="font-size:11px">composed with template</text>
+				<text x="533" y="322" text-anchor="middle" class="bs" style="font-size:11px">pose by SLERP on SO(3)</text>
+				<path d="M618 288 H636" class="a ab" marker-end="url(#mb3)"/>
+
+				<rect x="640" y="240" width="226" height="96" rx="10" class="box"/>
+				<text x="753" y="264" text-anchor="middle" class="bt" style="font-size:13.5px">Neutral-reference retarget</text>
+				<text x="753" y="290" text-anchor="middle" class="m" style="font-size:14px">δ<tspan font-size="9" baseline-shift="sub">d</tspan> = δ<tspan font-size="9" baseline-shift="sub">s</tspan> + (δ<tspan font-size="9" baseline-shift="sub">Di</tspan> − δ<tspan font-size="9" baseline-shift="sub">d0</tspan>)</text>
+				<text x="753" y="310" text-anchor="middle" class="bs" style="font-size:10.5px">only motion deltas transfer;</text>
+				<text x="753" y="324" text-anchor="middle" class="bs" style="font-size:10.5px">identity stays with the avatar</text>
+				<path d="M866 288 H884" class="a ab" marker-end="url(#mb3)"/>
+
+				<rect x="888" y="240" width="180" height="96" rx="10" class="box hi"/>
+				<text x="978" y="266" text-anchor="middle" class="bt" style="font-size:13.5px">Renderer <tspan class="m" font-size="15">W</tspan>, <tspan class="m" font-size="15">G</tspan></text>
+				<text x="978" y="286" text-anchor="middle" class="bs" style="font-size:11px">Fig. 1 (training) network</text>
+				<text x="978" y="304" text-anchor="middle" class="bs" style="font-size:11px">TensorRT FP16</text>
+				<text x="978" y="322" text-anchor="middle" class="bs" style="font-size:11px"><tspan class="m">F</tspan>(<tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan>) cached once</text>
+				<path d="M1068 288 H1086" class="a ab" marker-end="url(#mb3)"/>
+
+				<image href="res/jeannie_out.jpg" x="1090" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cOut3)"/>
+				<text x="1138" y="352" text-anchor="middle" class="bs" style="font-size:11px">25 fps stream</text>
+				<image href="res/jeannie_src.jpg" x="1206" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSrc3)"/>
+				<text x="1254" y="352" text-anchor="middle" class="bs" style="font-size:11px">source <tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan></text>
+				<path d="M1254 357 V368 H978 V340" class="a ag" marker-end="url(#mg3)"/>
+			</svg>
 			</div>
-			<figcaption id="figCap" class="mt-3 text-[12.5px] leading-relaxed text-valka-grey3 dark:text-valka-grey2">
-				<b class="text-valka-black dark:text-valka-white">Figure 2. Method overview.</b>
-				Training is self-supervised reenactment: <i class="mth">I</i><sub class="mth">s</sub> and <i class="mth">I</i><sub class="mth">d</sub> are two frames of the same clip and the prediction <i class="mth">I</i><sub class="mth">p</sub> is compared with <i class="mth">I</i><sub class="mth">d</sub>.
-				The LivePortrait backbone <a href="#ref1" class="cite" data-ref="1">[1]</a> is retained; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.
-			</figcaption>
-			<dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-valka-grey1 pt-4 text-[12px] leading-snug dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+		</div>
+		<figcaption class="mt-3 flex items-start gap-4 text-[13px] leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+			<p id="figCapTxt" class="flex-1"></p>
+			<div id="figTabs" class="flex shrink-0 gap-1.5 text-[12px]"></div>
+			<button id="moreBtn" type="button" aria-expanded="false" aria-controls="more" title="More details" class="grid h-9 w-9 shrink-0 place-items-center rounded-full ring-1 ring-valka-grey1 transition hover:ring-valka-blue dark:ring-white/15 dark:hover:ring-valka-blue-light">
+				<svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.6"/><path d="M8 7.2v4.2" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".55" fill="currentColor" stroke="none"/></svg>
+			</button>
+		</figcaption>
+	</figure>
+
+	<!-- ================= more details (behind the ⓘ button) ================= -->
+	<div id="more" class="hidden">
+		<div class="mt-5 grid gap-6 border-t border-valka-grey1 pt-5 dark:border-white/10 lg:grid-cols-12">
+			<div class="lg:col-span-5">
+				<p class="lbl text-valka-grey3 dark:text-valka-grey2">Contributions</p>
+				<ol class="mt-2 space-y-2.5 text-[13px] leading-snug">
+				<li class="flex gap-3"><span class="num">1</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Upper-body implicit keypoints.</b> <i class="mth">K</i> = 21 + 2, with a pose-decoupled shoulder transform
+					<span class="eq"><i class="mth">x</i><sup class="mth">sh</sup> = <i class="mth">x</i><sub class="mth">c</sub><sup class="mth">sh</sup> + <i class="mth">δ</i><sup class="mth">sh</sup> + <i class="mth">t</i></span> versus <span class="eq"><i class="mth">x</i> = <i class="mth">s</i>(<i class="mth">x</i><sub class="mth">c</sub><i class="mth">R</i> + <i class="mth">δ</i>) + <i class="mth">t</i></span> for the face.</div></li>
+				<li class="flex gap-3"><span class="num">2</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Weak 2D supervision of 3D keypoints.</b>
+					<span class="eq"><i class="mth">ℓ</i><sub class="mth">sh</sub> = softplus((‖<i class="mth">Π</i>(<i class="mth">x̂</i><sup class="mth">sh</sup>) − <i class="mth">p</i>‖ − <i class="mth">τ</i>) / <i class="mth">σ</i>)</span>, with tolerance <i class="mth">τ</i> = 0.07<i class="mth">W</i>.</div></li>
+				<li class="flex gap-3"><span class="num">3</span><div><b class="font-semibold text-valka-black dark:text-valka-white">Neutral-reference driving.</b>
+					<span class="eq"><i class="mth">δ</i><sub class="mth">d</sub> = <i class="mth">δ</i><sub class="mth">s</sub> + (<i class="mth">δ</i><sub class="mth">D<sub>i</sub></sub> − <i class="mth">δ</i><sub class="mth">d<sub>0</sub></sub>)</span>, with <i class="mth">d</i><sub>0</sub> a neutral frame, so expressions already present at the start of the performance are not cancelled.</div></li>
+			</ol>
+				<p class="lbl mt-5 text-valka-grey3 dark:text-valka-grey2">Team</p>
+				<p class="mt-1.5 text-[13px]">Ondrej Texler · Sahithi Namala · Martin Studna · Shubh Maheshwari · Alex Liu</p>
+			</div>
+			<div class="lg:col-span-7">
+				<p class="lbl text-valka-grey3 dark:text-valka-grey2">Implementation</p>
+				<div class="mt-2"><dl class="grid gap-x-6 gap-y-3 text-[12px] leading-snug dark:border-white/10 sm:grid-cols-2 lg:grid-cols-2">
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Data</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">TalkVid and in-house studio captures; rejects hand/object occlusion, |yaw| &gt; 16°, out-of-crop shoulders, subtitles and microphones.</dd></div>
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Training</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Shoulder branch of <i class="mth">M</i> first, then end-to-end <i class="mth">F, W, G</i> with the face branch frozen; then fully fine-tuned from this base checkpoint on generated identities, with h-flip and gaze augmentation. <i class="mth">λ</i><sub>rec</sub>=10, <i class="mth">λ</i><sub>perc</sub>=5, <i class="mth">λ</i><sub>FM</sub>=5, <i class="mth">λ</i><sub>sh</sub>=2, <i class="mth">λ</i><sub>GAN</sub>=0.1.</dd></div>
 				<div><dt class="lbl text-valka-black dark:text-valka-white">Crops</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion crop 1.2× and render crop 1.4× of the face box at 512²; keypoints are reprojected between the two frames.</dd></div>
-				<div><dt class="lbl text-valka-black dark:text-valka-white">Inference</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Motion relative to a neutral reference <i class="mth">d</i><sub>0</sub>; warping and decoder compiled with TensorRT for real-time rendering.</dd></div>
-			</dl>
-			<ol id="refs" class="mt-4 space-y-0.5 text-[11px] leading-relaxed text-valka-grey3/80 dark:text-valka-grey2/70">
-				<li id="ref1" class="ref rounded px-1 -mx-1 scroll-mt-24">[1] Guo et al., <i>LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control</i>, arXiv 2024.</li>
-				<li id="ref2" class="ref rounded px-1 -mx-1 scroll-mt-24">[2] Yang et al., <i>Effective Whole-body Pose Estimation with Two-stages Distillation</i> (DWPose), ICCVW 2023.</li>
-				<li id="ref3" class="ref rounded px-1 -mx-1 scroll-mt-24">[3] Park et al., <i>Semantic Image Synthesis with Spatially-Adaptive Normalization</i> (SPADE), CVPR 2019.</li>
-			</ol>
-		</figure>
+				<div><dt class="lbl text-valka-black dark:text-valka-white">Inference</dt><dd class="mt-1 text-valka-grey3 dark:text-valka-grey2">Driving keypoints come from WAN-generated, automatically annotated emotion templates selected by live events, not from a live actor; motion is taken relative to a neutral reference <i class="mth">d</i><sub>0</sub>; appearance, warping and SPADE decoder run as TensorRT FP16 engines.</dd></div>
+			</dl></div>
+				<ol id="refs" class="mt-4 space-y-0.5 text-[11px] leading-relaxed text-valka-grey3/80 dark:text-valka-grey2/70">
+					<li id="ref1" class="ref rounded px-1 -mx-1 scroll-mt-24">[1] Guo et al., <i>LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control</i>, arXiv 2024.</li>
+					<li id="ref2" class="ref rounded px-1 -mx-1 scroll-mt-24">[2] Yang et al., <i>Effective Whole-body Pose Estimation with Two-stages Distillation</i> (DWPose), ICCVW 2023.</li>
+					<li id="ref3" class="ref rounded px-1 -mx-1 scroll-mt-24">[3] Park et al., <i>Semantic Image Synthesis with Spatially-Adaptive Normalization</i> (SPADE), CVPR 2019.</li>
+					<li id="ref4" class="ref rounded px-1 -mx-1 scroll-mt-24">[4] Wan Team, <i>Wan: Open and Advanced Large-Scale Video Generative Models</i>, arXiv 2025.</li>
+				</ol>
+			</div>
+		</div>
 	</div>
+</article>
 </section>
 
 <div id="citeTip" class="hidden rounded-lg bg-valka-black px-3 py-2 text-[11.5px] leading-snug text-valka-white shadow-xl dark:bg-valka-white dark:text-valka-black"></div>
@@ -407,7 +558,7 @@
 		$('stage2').classList.toggle('hidden', !two); $('stage1').classList.toggle('hidden', two);
 		$('avatars').style.visibility = $('avLbl').style.visibility = view === 'reenact' ? 'visible' : 'hidden';
 		if (two) setAvatar(av); else { lV.pause(); rV.pause(); sV.pause(); }
-		$('note').innerHTML = '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> ' + notes[view];
+		$('note').textContent = notes[view];
 		const reel = $('reel'); view === 'reel' ? reel.play().catch(() => {}) : reel.pause();
 		view === 'reenact' ? start() : stop();
 	}
@@ -415,17 +566,32 @@
 	function start() { if (!cycling) { cycling = true; setAvatar(av); } }
 	function stop() { cycling = false; clearTimeout(timer); timer = null; }
 
+	// figure tabs (training / inference) and the details toggle
+	const figs = [['train', 'Training'], ['infer', 'Inference']];
+	const caps = {
+		train: '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> Renderer training. Self-supervised reenactment: <i class="mth">I</i><sub>s</sub> and <i class="mth">I</i><sub>d</sub> are two frames of one clip and the prediction <i class="mth">I</i><sub>p</sub> is compared with <i class="mth">I</i><sub>d</sub>. The LivePortrait backbone <a href="#ref1" class="cite" data-ref="1">[1]</a> is kept; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.',
+		infer: '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> System overview. Offline, a WAN-based factory <a href="#ref4" class="cite" data-ref="4">[4]</a> turns one neutral image into emotion-transition clips, which a VLM judge and a filter cascade clean and label with onset, peak and offset frames. Live, events pick templates that are blended at those frames, composed with gaze, retargeted and rendered. The real-time, low-compute budget excludes DiT models at run time, so the expensive generation happens once, offline.',
+	};
+	function setFig(i) {
+		const k = figs[i][0]; press($('figTabs'), k);
+		$('figTrain').classList.toggle('hidden', k !== 'train'); $('figInfer').classList.toggle('hidden', k !== 'infer');
+		$('figCapTxt').innerHTML = caps[k]; bindCites($('figCapTxt'));
+	}
+	const more = $('more'), moreBtn = $('moreBtn');
+	function openMore(open) { more.classList.toggle('hidden', !open); moreBtn.setAttribute('aria-expanded', open); moreBtn.classList.toggle('ring-valka-blue', open); }
+	moreBtn.addEventListener('click', () => openMore(more.classList.contains('hidden')));
+
 	chips($('avatars'), avatars, setAvatar);
 	chips($('views'), views, setView);
 	setAvatar(0);
 	const qv = views.findIndex(v => v[0] === new URLSearchParams(location.search).get('view'));
 	setView(qv < 0 ? 0 : qv);
+	chips($('figTabs'), figs, setFig);
 
 
 	// figure <-> abstract linking
-	const fig = $('fig');
 	const link = (k, on) => {
-		fig.classList.toggle('hovering', on);
+		document.querySelectorAll('.fig').forEach(f => f.classList.toggle('hovering', on && !!f.querySelector(`.mod[data-k="${k}"]`)));
 		document.querySelectorAll(`.mod[data-k="${k}"], .hl[data-k="${k}"]`).forEach(e => e.classList.toggle('on', on));
 	};
 	document.querySelectorAll('.mod, .hl').forEach(e => {
@@ -434,7 +600,7 @@
 	});
 	// citations: hover shows the full reference, click jumps to it and highlights it
 	const tip = $('citeTip');
-	document.querySelectorAll('.cite').forEach(a => {
+	function bindCites(root) { root.querySelectorAll('.cite').forEach(a => {
 		const ref = $('ref' + a.dataset.ref);
 		a.addEventListener('mouseenter', () => {
 			tip.innerHTML = ref.innerHTML; tip.classList.remove('hidden');
@@ -444,11 +610,13 @@
 		});
 		a.addEventListener('mouseleave', () => tip.classList.add('hidden'));
 		a.addEventListener('click', e => {
-			e.preventDefault(); tip.classList.add('hidden');
+			e.preventDefault(); tip.classList.add('hidden'); openMore(true);
 			ref.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			ref.classList.add('flash'); setTimeout(() => ref.classList.remove('flash'), 1600);
 		});
-	});
+	}); }
+	bindCites(document);
+	setFig(new URLSearchParams(location.search).get('fig') === 'infer' ? 1 : 0);
 })();
 </script>
 </body>
