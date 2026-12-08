@@ -157,17 +157,17 @@
 			<p class="lbl text-valka-black dark:text-valka-white" style="font-size:12px;letter-spacing:.2em">Abstract</p>
 			<p class="mt-2.5 text-[14.5px] leading-[1.65] text-valka-black/80 dark:text-valka-grey1">
 				Implicit-keypoint portrait animation <a href="#ref1" class="cite" data-ref="1">[1]</a> reenacts a single image in real time, but its keypoints cover only the face: the head moves while the shoulders stay frozen to the source.
-				We add two shoulder keypoints, predicted by a new <span class="hl" data-k="M">motion-extractor branch</span> and <span class="hl" data-k="T">decoupled from head rotation and scale</span>. Without 3D ground truth, they are supervised by <span class="hl" data-k="P">DWPose 2D detections</span> <a href="#ref2" class="cite" data-ref="2">[2]</a> under a soft-tolerant loss, and the <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#ref3" class="cite" data-ref="3">[3]</a> are retrained end-to-end.
-				Because a strict real-time, low-compute budget rules out DiT-based generation at run time, diffusion moves offline: a <span class="hl" data-k="V">WAN-based factory</span> <a href="#ref4" class="cite" data-ref="4">[4]</a> procedurally generates emotion-transition driving sequences, which are <span class="hl" data-k="A">automatically filtered and annotated</span>; at run time, live events select <span class="hl" data-k="Q">templates that are traversed and blended</span> at their transition frames and retargeted to each avatar's neutral reference.
+				We add two shoulder keypoints, predicted by a new <span class="hl" data-k="M">motion-extractor branch</span> and <span class="hl" data-k="T">decoupled from head rotation and scale</span>. Without 3D ground truth, they are supervised by <span class="hl" data-k="P">DWPose 2D detections</span> <a href="#ref2" class="cite" data-ref="2">[2]</a> under a soft-tolerant loss, and the <span class="hl" data-k="W">warping field</span> and <span class="hl" data-k="G">SPADE decoder</span> <a href="#ref3" class="cite" data-ref="3">[3]</a> are retrained end-to-end as a GAN, with reconstruction, perceptual and adversarial losses.
+				Because a strict real-time, low-compute budget rules out DiT-based generation, rendering stays GAN-based, one forward pass per frame, and driving motion comes from emotion-transition videos generated procedurally by a <span class="hl" data-k="V">WAN-based system</span> <a href="#ref4" class="cite" data-ref="4">[4]</a>, which are <span class="hl" data-k="A">automatically filtered and annotated</span>; at run time, live events select <span class="hl" data-k="Q">templates that are traversed and blended</span> at their transition frames and retargeted to each avatar's neutral reference.
 			</p>
 
 			<!-- design rationale: why pre-generated motion -->
 			<div class="mt-5 rounded-xl border-l-2 border-valka-orange bg-valka-orange/[0.07] px-4 py-3 dark:bg-valka-orange/10">
 				<p class="lbl text-[#B36600] dark:text-valka-orange" style="font-size:11.5px">Why pre-generated motion?</p>
 				<p class="mt-1.5 text-[13.5px] leading-relaxed text-valka-black/80 dark:text-valka-grey1">
-					A DiT-based setup, as in our LiveDealer system, could generate expressive motion directly, with no pre-generated templates.
+					A DiT-based setup, as in our LiveDealer system, could generate expressive motion directly, with no pre-generated driving sequences.
 					This project, however, had a strict requirement for real-time rendering on low-compute hardware, which no modern DiT method can meet.
-					We therefore run diffusion once, offline, to author the motion, and play it back live with a lightweight keypoint renderer.
+					We therefore use a GAN-based renderer instead: an adversarially trained warping network and SPADE generator produce each frame in a single forward pass, with no diffusion, driven live by pre-generated, WAN-based motion sequences.
 				</p>
 			</div>
 		</div>
@@ -365,7 +365,7 @@
 				<g class="mod" data-k="V">
 					<rect x="392" y="50" width="164" height="96" rx="10" class="pill new"/>
 					<text x="474" y="76" text-anchor="middle" class="bt" style="font-size:13.5px">WAN 2.2 I2V</text>
-					<text x="474" y="96" text-anchor="middle" class="bs" style="font-size:11px">video DiT [4]</text>
+					<text x="474" y="96" text-anchor="middle" class="bs" style="font-size:11px">video generator [4]</text>
 					<text x="474" y="114" text-anchor="middle" class="bs" style="font-size:11px">emotion-transition</text>
 					<text x="474" y="130" text-anchor="middle" class="bs" style="font-size:11px">clips, at scale</text>
 				</g>
@@ -570,7 +570,7 @@
 	const figs = [['train', 'Training'], ['infer', 'Inference']];
 	const caps = {
 		train: '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> Renderer training. Self-supervised reenactment: <i class="mth">I</i><sub>s</sub> and <i class="mth">I</i><sub>d</sub> are two frames of one clip and the prediction <i class="mth">I</i><sub>p</sub> is compared with <i class="mth">I</i><sub>d</sub>. The LivePortrait backbone <a href="#ref1" class="cite" data-ref="1">[1]</a> is kept; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.',
-		infer: '<b class="text-valka-black dark:text-valka-white">Figure 2.</b> System overview. Offline, a WAN-based factory <a href="#ref4" class="cite" data-ref="4">[4]</a> turns one neutral image into emotion-transition clips, which a VLM judge and a filter cascade clean and label with onset, peak and offset frames. Live, events pick templates that are blended at those frames, composed with gaze, applied relative to a neutral frame <i class="mth">d</i><sub>0</sub> (rotation, expression, scale and translation, face and shoulders) and rendered. The real-time, low-compute budget excludes DiT models at run time, so the expensive generation happens once, offline.',
+		infer: '<b class="text-valka-black dark:text-valka-white">Figure 2.</b> System overview. Offline, emotion-transition driving clips are generated procedurally from one neutral image with WAN <a href="#ref4" class="cite" data-ref="4">[4]</a>, and which a VLM judge and a filter cascade clean and label with onset, peak and offset frames. Live, events pick templates that are blended at those frames, composed with gaze, applied relative to a neutral frame <i class="mth">d</i><sub>0</sub> (rotation, expression, scale and translation, face and shoulders) and rendered. The real-time, low-compute budget excludes DiT models, so the renderer is the GAN of Fig. 1: one forward pass per frame, no diffusion, consuming only the pre-generated motion.',
 	};
 	function setFig(i) {
 		const k = figs[i][0]; press($('figTabs'), k);
