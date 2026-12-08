@@ -348,7 +348,7 @@
 				<text x="28" y="34" class="ml tg" style="font-size:11px">OFFLINE · AUTOMATIC TEMPLATE FACTORY  (no studio capture, no manual labels)</text>
 
 				<rect x="28" y="50" width="150" height="96" rx="10" class="box"/>
-				<image href="res/jeannie_src.jpg" x="40" y="62" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSeed3)"/>
+				<image href="res/granny_src.jpg" x="40" y="62" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSeed3)"/>
 				<text x="92" y="78" class="bt" style="font-size:12.5px">Neutral seed</text>
 				<text x="92" y="96" class="bs" style="font-size:11px">one image</text>
 				<text x="40" y="124" class="bs" style="font-size:10.5px">frontal-pose &amp; shoulder</text>
@@ -451,9 +451,9 @@
 				<text x="978" y="315" text-anchor="middle" class="bs" style="font-size:10.5px"><tspan class="m">F</tspan>(<tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan>), <tspan class="m">x</tspan><tspan font-size="8" baseline-shift="sub">s</tspan> computed once</text>
 				<path d="M1068 288 H1086" class="a ab" marker-end="url(#mb3)"/>
 
-				<image href="res/jeannie_out.jpg" x="1090" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cOut3)"/>
+				<image href="res/granny_out.jpg" x="1090" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cOut3)"/>
 				<text x="1138" y="352" text-anchor="middle" class="bs" style="font-size:11px">25 fps stream</text>
-				<image href="res/jeannie_src.jpg" x="1206" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSrc3)"/>
+				<image href="res/granny_src.jpg" x="1206" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cSrc3)"/>
 				<text x="1254" y="352" text-anchor="middle" class="bs" style="font-size:11px">source <tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan></text>
 				<path d="M1254 357 V368 H978 V340" class="a ag" marker-end="url(#mg3)"/>
 			</svg>
@@ -508,7 +508,7 @@
 <script>
 (function () {
 	const $ = id => document.getElementById(id);
-	const avatars = [['granny', 'Granny plain'], ['granny2', 'Granny'], ['jesus', 'Jesus'], ['franz', 'Franz'], ['italy', 'Amaya'], ['poppy', 'Poppy'], ['antonio', 'Antonio'], ['jeannie', 'Jeannie']];
+	const avatars = [['granny', 'Granny plain'], ['granny2', 'Granny'], ['jesus', 'Jesus'], ['franz', 'Franz'], ['poppy', 'Poppy'], ['antonio', 'Antonio']];
 	const views = [['reenact', 'Reenactment'], ['reel', 'Emotion reel']];
 	const notes = {
 		reenact: 'Cross-identity reenactment. One driving performance animates several generated identities, each from a single source image; expression, gaze and head pose transfer while identity is preserved.',
@@ -528,7 +528,7 @@
 	const swap = (img, src) => { img.src = src; img.classList.remove('fade'); void img.offsetWidth; img.classList.add('fade'); };
 
 	// avatars with a rendered clip play video (driver + output in sync); others show stills
-	const videos = { granny: true, granny2: true, jesus: true, franz: true, italy: true, poppy: true, antonio: true, jeannie: true };
+	const videos = { granny: true, granny2: true, jesus: true, franz: true, poppy: true, antonio: true };
 	const lV = $('lVid'), rV = $('rVid'), sV = $('sVid');
 	function playPair() { [lV, rV, sV].forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); }
 	rV.addEventListener('ended', () => { if (cycling) next(); else playPair(); });
