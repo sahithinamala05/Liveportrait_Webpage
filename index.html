@@ -127,17 +127,19 @@
 
 				<div id="stage2" class="mt-3 grid grid-cols-2 gap-3">
 					<div class="rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
-						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-orange"></span><span id="lTitle">Driver</span></p>
-						<div class="mt-2.5"><img id="lImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="lVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video></div>
-					</div>
-					<div class="rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
-						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-blue dark:bg-valka-blue-light"></span><span id="rTitle">Generated</span></p>
+						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-blue dark:bg-valka-blue-light"></span><span id="lTitle">Generated</span></p>
 						<div class="relative mt-2.5">
-							<img id="rImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="rVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video>
+							<img id="lImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="lVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video>
 							<figure id="srcInset" class="absolute bottom-2 right-2 w-1/4 overflow-hidden rounded-md ring-2 ring-white/90 shadow-lg">
 								<img id="sImg" alt="Source image" class="aspect-square w-full object-cover object-top"><video id="sVid" muted playsinline preload="auto" class="hidden aspect-square w-full object-cover object-top"></video>
 								<figcaption class="bg-black/70 py-0.5 text-center font-mono text-[9px] uppercase tracking-wider text-white">source</figcaption>
 							</figure>
+						</div>
+					</div>
+					<div class="rounded-xl bg-valka-white p-3 dark:bg-white/[0.04]">
+						<p class="lbl flex items-center gap-2 text-valka-black dark:text-valka-white"><span class="h-2 w-2 rounded-full bg-valka-orange"></span><span id="rTitle">Keypoints</span></p>
+						<div class="relative mt-2.5">
+							<img id="rImg" alt="" class="aspect-square w-full rounded-lg object-cover object-top"><video id="rVid" muted playsinline preload="auto" class="hidden aspect-square w-full rounded-lg object-cover object-top"></video>
 						</div>
 					</div>
 				</div>
@@ -508,10 +510,10 @@
 <script>
 (function () {
 	const $ = id => document.getElementById(id);
-	const avatars = [['granny', 'Granny plain'], ['granny2', 'Granny'], ['jesus', 'Jesus'], ['franz', 'Franz'], ['poppy', 'Poppy'], ['antonio', 'Antonio']];
+	const avatars = [['granny2', 'Granny'], ['jesus', 'Jesus'], ['franz', 'Franz'], ['poppy', 'Poppy'], ['antonio', 'Antonio']];
 	const views = [['reenact', 'Reenactment'], ['reel', 'Emotion reel']];
 	const notes = {
-		reenact: 'Cross-identity reenactment. One driving performance animates several generated identities, each from a single source image; expression, gaze and head pose transfer while identity is preserved.',
+		reenact: 'Generated output (left) and its implicit keypoints overlaid, face and shoulders (right). Each avatar is animated from a single source image; expression, gaze and head pose follow the driving motion while identity is preserved.',
 		reel: 'Emotion-conditioned rendering in a live sports simulation, where discrete game events select the target expression.',
 	};
 	let view = 'reenact', av = 0, timer = null, cycling = false;
@@ -527,8 +529,8 @@
 	const press = (el, k) => el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k));
 	const swap = (img, src) => { img.src = src; img.classList.remove('fade'); void img.offsetWidth; img.classList.add('fade'); };
 
-	// avatars with a rendered clip play video (driver + output in sync); others show stills
-	const videos = { granny: true, granny2: true, jesus: true, franz: true, poppy: true, antonio: true };
+	// avatars with a rendered clip play video (generated + keypoint overlay in sync); others show stills
+	const videos = { granny2: true, jesus: true, franz: true, poppy: true, antonio: true };
 	const lV = $('lVid'), rV = $('rVid'), sV = $('sVid');
 	function playPair() { [lV, rV, sV].forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); }
 	rV.addEventListener('ended', () => { if (cycling) next(); else playPair(); });
@@ -542,12 +544,12 @@
 		$('sImg').classList.toggle('hidden', vid); sV.classList.toggle('hidden', !vid);
 		swap($('sImg'), `res/${k}_src.jpg`);
 		if (vid) {
-			lV.poster = `res/${k}_drv.jpg`; rV.poster = `res/${k}_out.jpg`;
+			lV.poster = `res/${k}_gen.jpg`; rV.poster = `res/${k}_kp.jpg`;
 			sV.poster = `res/${k}_src.jpg`;
-			lV.src = `res/${k}_drv.mp4`; rV.src = `res/${k}_out.mp4`; sV.src = `res/${k}_src.mp4`; playPair();
+			lV.src = `res/${k}_gen.mp4`; rV.src = `res/${k}_kp.mp4`; sV.src = `res/${k}_src.mp4`; playPair();
 		} else {
 			lV.pause(); rV.pause(); sV.pause();
-			swap($('lImg'), `res/${k}_drv.jpg`); swap($('rImg'), `res/${k}_out.jpg`);
+			swap($('lImg'), `res/${k}_gen.jpg`); swap($('rImg'), `res/${k}_kp.jpg`);
 		}
 		clearTimeout(timer);
 		if (cycling && !vid) timer = setTimeout(next, 2800);
