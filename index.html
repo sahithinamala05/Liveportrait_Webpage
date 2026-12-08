@@ -438,17 +438,17 @@
 				<path d="M618 288 H636" class="a ab" marker-end="url(#mb3)"/>
 
 				<rect x="640" y="240" width="226" height="96" rx="10" class="box"/>
-				<text x="753" y="264" text-anchor="middle" class="bt" style="font-size:13.5px">Neutral-reference retarget</text>
-				<text x="753" y="290" text-anchor="middle" class="m" style="font-size:14px">δ<tspan font-size="9" baseline-shift="sub">d</tspan> = δ<tspan font-size="9" baseline-shift="sub">s</tspan> + (δ<tspan font-size="9" baseline-shift="sub">Di</tspan> − δ<tspan font-size="9" baseline-shift="sub">d0</tspan>)</text>
-				<text x="753" y="310" text-anchor="middle" class="bs" style="font-size:10.5px">only motion deltas transfer;</text>
-				<text x="753" y="324" text-anchor="middle" class="bs" style="font-size:10.5px">identity stays with the avatar</text>
+				<text x="753" y="261" text-anchor="middle" class="bt" style="font-size:13.5px">Relative to neutral <tspan class="m" font-size="15">d</tspan><tspan font-size="9" baseline-shift="sub">0</tspan></text>
+				<text x="753" y="282" text-anchor="middle" class="m" style="font-size:13px">R = R<tspan font-size="8.5" baseline-shift="sub">Di</tspan> R<tspan font-size="8.5" baseline-shift="sub">d0</tspan><tspan font-size="8.5" baseline-shift="super">⊤</tspan> R<tspan font-size="8.5" baseline-shift="sub">s</tspan></text>
+				<text x="753" y="301" text-anchor="middle" class="m" style="font-size:13px">δ = δ<tspan font-size="8.5" baseline-shift="sub">s</tspan> + (δ<tspan font-size="8.5" baseline-shift="sub">Di</tspan> − δ<tspan font-size="8.5" baseline-shift="sub">d0</tspan>)  <tspan class="bs" style="font-style:normal;font-size:10px;font-family:Inter">face + shoulders</tspan></text>
+				<text x="753" y="321" text-anchor="middle" class="m" style="font-size:13px">s = s<tspan font-size="8.5" baseline-shift="sub">s</tspan> s<tspan font-size="8.5" baseline-shift="sub">Di</tspan> / s<tspan font-size="8.5" baseline-shift="sub">d0</tspan>,  t = t<tspan font-size="8.5" baseline-shift="sub">s</tspan> + (t<tspan font-size="8.5" baseline-shift="sub">Di</tspan> − t<tspan font-size="8.5" baseline-shift="sub">d0</tspan>)</text>
 				<path d="M866 288 H884" class="a ab" marker-end="url(#mb3)"/>
 
 				<rect x="888" y="240" width="180" height="96" rx="10" class="box hi"/>
-				<text x="978" y="266" text-anchor="middle" class="bt" style="font-size:13.5px">Renderer <tspan class="m" font-size="15">W</tspan>, <tspan class="m" font-size="15">G</tspan></text>
-				<text x="978" y="286" text-anchor="middle" class="bs" style="font-size:11px">Fig. 1 (training) network</text>
-				<text x="978" y="304" text-anchor="middle" class="bs" style="font-size:11px">TensorRT FP16</text>
-				<text x="978" y="322" text-anchor="middle" class="bs" style="font-size:11px"><tspan class="m">F</tspan>(<tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan>) cached once</text>
+				<text x="978" y="262" text-anchor="middle" class="bt" style="font-size:13.5px">Warp <tspan class="m" font-size="15">W</tspan> + decoder <tspan class="m" font-size="15">G</tspan></text>
+				<text x="978" y="281" text-anchor="middle" class="bs" style="font-size:10.5px">kp reprojected 1.2× → 1.4× crop</text>
+				<text x="978" y="298" text-anchor="middle" class="bs" style="font-size:10.5px">batched, TensorRT FP16</text>
+				<text x="978" y="315" text-anchor="middle" class="bs" style="font-size:10.5px"><tspan class="m">F</tspan>(<tspan class="m">I</tspan><tspan font-size="8" baseline-shift="sub">s</tspan>), <tspan class="m">x</tspan><tspan font-size="8" baseline-shift="sub">s</tspan> computed once</text>
 				<path d="M1068 288 H1086" class="a ab" marker-end="url(#mb3)"/>
 
 				<image href="res/jeannie_out.jpg" x="1090" y="238" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cOut3)"/>
@@ -570,7 +570,7 @@
 	const figs = [['train', 'Training'], ['infer', 'Inference']];
 	const caps = {
 		train: '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> Renderer training. Self-supervised reenactment: <i class="mth">I</i><sub>s</sub> and <i class="mth">I</i><sub>d</sub> are two frames of one clip and the prediction <i class="mth">I</i><sub>p</sub> is compared with <i class="mth">I</i><sub>d</sub>. The LivePortrait backbone <a href="#ref1" class="cite" data-ref="1">[1]</a> is kept; components in <span class="text-[#B36600] dark:text-valka-orange">orange</span> are our additions.',
-		infer: '<b class="text-valka-black dark:text-valka-white">Figure 1.</b> System overview. Offline, a WAN-based factory <a href="#ref4" class="cite" data-ref="4">[4]</a> turns one neutral image into emotion-transition clips, which a VLM judge and a filter cascade clean and label with onset, peak and offset frames. Live, events pick templates that are blended at those frames, composed with gaze, retargeted and rendered. The real-time, low-compute budget excludes DiT models at run time, so the expensive generation happens once, offline.',
+		infer: '<b class="text-valka-black dark:text-valka-white">Figure 2.</b> System overview. Offline, a WAN-based factory <a href="#ref4" class="cite" data-ref="4">[4]</a> turns one neutral image into emotion-transition clips, which a VLM judge and a filter cascade clean and label with onset, peak and offset frames. Live, events pick templates that are blended at those frames, composed with gaze, applied relative to a neutral frame <i class="mth">d</i><sub>0</sub> (rotation, expression, scale and translation, face and shoulders) and rendered. The real-time, low-compute budget excludes DiT models at run time, so the expensive generation happens once, offline.',
 	};
 	function setFig(i) {
 		const k = figs[i][0]; press($('figTabs'), k);
